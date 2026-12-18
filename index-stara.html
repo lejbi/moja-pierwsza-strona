@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Border Collie – najmądrzejszy pies świata</title>
+  <style>
+    /* ===== KOLORY I WYGLĄD (tu łatwo zmienić kolory całej strony) ===== */
+    :root {
+      --czarny: #1f2328;
+      --bialy: #ffffff;
+      --tlo: #f6f4ef;
+      --zielony: #3f7d4e;
+      --zielony-jasny: #e3efe5;
+      --akcent: #d98b3a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--czarny);
+      background: var(--tlo);
+      line-height: 1.6;
+    }
+
+    /* ===== MENU NA GÓRZE ===== */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--czarny);
+      padding: 14px 20px;
+      display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--bialy); text-decoration: none; font-weight: 600;
+    }
+    nav a:hover { color: var(--akcent); }
+
+    /* ===== DUŻY BANER POWITALNY ===== */
+    .baner {
+      background: linear-gradient(135deg, var(--czarny) 0%, #3a4048 55%, var(--zielony) 100%);
+      color: var(--bialy);
+      text-align: center;
+      padding: 80px 20px 90px;
+    }
+    .baner .piesek {
+      font-size: 90px;
+      width: 160px; height: 160px; line-height: 160px;
+      margin: 0 auto 20px;
+      background: var(--bialy);
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    }
+    .baner h1 { font-size: 3rem; margin-bottom: 10px; }
+    .baner p { font-size: 1.25rem; opacity: .9; max-width: 600px; margin: 0 auto; }
+    .przycisk {
+      display: inline-block; margin-top: 30px;
+      background: var(--akcent); color: var(--bialy);
+      padding: 14px 32px; border-radius: 30px;
+      text-decoration: none; font-weight: 700;
+    }
+    .przycisk:hover { filter: brightness(1.1); }
+
+    /* ===== SEKCJE ===== */
+    section { padding: 70px 20px; }
+    .srodek { max-width: 1000px; margin: 0 auto; }
+    h2 { font-size: 2rem; text-align: center; margin-bottom: 10px; }
+    .podtytul { text-align: center; color: #666; margin-bottom: 40px; }
+    .jasna { background: var(--bialy); }
+
+    /* ===== KARTY ===== */
+    .karty {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .karta {
+      background: var(--bialy);
+      border-radius: 16px;
+      padding: 28px 22px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.07);
+      text-align: center;
+    }
+    .jasna .karta { background: var(--tlo); }
+    .karta .ikona { font-size: 42px; margin-bottom: 10px; }
+    .karta h3 { margin-bottom: 8px; color: var(--zielony); }
+
+    /* ===== TABELKA Z FAKTAMI ===== */
+    .fakty {
+      max-width: 600px; margin: 0 auto;
+      border-collapse: collapse; width: 100%;
+      background: var(--bialy); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,.07);
+    }
+    .fakty td { padding: 14px 20px; border-bottom: 1px solid #eee; }
+    .fakty td:first-child { font-weight: 700; width: 45%; }
+    .fakty tr:last-child td { border-bottom: none; }
+
+    /* ===== CIEKAWOSTKI ===== */
+    .ciekawostka {
+      background: var(--zielony-jasny);
+      border-left: 6px solid var(--zielony);
+      padding: 18px 22px; border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* ===== CZY TO PIES DLA CIEBIE ===== */
+    .dwie-kolumny {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .lista { background: var(--tlo); border-radius: 16px; padding: 26px; }
+    .lista h3 { margin-bottom: 12px; }
+    .lista ul { list-style: none; }
+    .lista li { padding: 6px 0; }
+
+    /* ===== STOPKA ===== */
+    footer {
+      background: var(--czarny); color: #bbb;
+      text-align: center; padding: 30px 20px;
+    }
+
+    @media (max-width: 600px) {
+      .baner h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENU -->
+  <nav>
+    <a href="#o-rasie">O rasie</a>
+    <a href="#charakter">Charakter</a>
+    <a href="#fakty">Fakty</a>
+    <a href="#ciekawostki">Ciekawostki</a>
+    <a href="#dla-kogo">Dla kogo?</a>
+  </nav>
+
+  <!-- BANER POWITALNY -->
+  <header class="baner">
+    <div class="piesek">🐕</div>
+    <h1>Border Collie</h1>
+    <p>Najmądrzejszy pies świata, mistrz pasienia owiec i niezmordowany kompan do zabawy.</p>
+    <a class="przycisk" href="#o-rasie">Poznaj rasę ↓</a>
+  </header>
+
+  <!-- O RASIE -->
+  <section id="o-rasie" class="jasna">
+    <div class="srodek">
+      <h2>Skąd pochodzi border collie?</h2>
+      <p class="podtytul">Krótka historia rasy</p>
+      <p style="max-width:750px;margin:0 auto;text-align:center;font-size:1.1rem;">
+        Border collie pochodzi z pogranicza Anglii i Szkocji (po angielsku <em>border</em> to „granica”).
+        Przez setki lat pasterze hodowali te psy nie dla wyglądu, ale dla pracy:
+        miały być szybkie, mądre i posłuszne, żeby zaganiać owce na wzgórzach.
+        Dziś border collie wciąż pracują na farmach, ale są też gwiazdami sportów psich
+        i wspaniałymi towarzyszami aktywnych rodzin.
+      </p>
+    </div>
+  </section>
+
+  <!-- CHARAKTER -->
+  <section id="charakter">
+    <div class="srodek">
+      <h2>Jaki ma charakter?</h2>
+      <p class="podtytul">Cztery rzeczy, które warto wiedzieć</p>
+      <div class="karty">
+        <div class="karta">
+          <div class="ikona">🧠</div>
+          <h3>Bardzo mądry</h3>
+          <p>Uchodzi za najinteligentniejszą rasę psów. Uczy się nowych komend błyskawicznie.</p>
+        </div>
+        <div class="karta">
+          <div class="ikona">⚡</div>
+          <h3>Pełen energii</h3>
+          <p>Potrzebuje dużo ruchu każdego dnia. Spacer wokół bloku to dla niego za mało!</p>
+        </div>
+        <div class="karta">
+          <div class="ikona">🐑</div>
+          <h3>Urodzony pasterz</h3>
+          <p>Ma instynkt zaganiania: czasem próbuje „pasać” dzieci, rowerzystów albo koty.</p>
+        </div>
+        <div class="karta">
+          <div class="ikona">❤️</div>
+          <h3>Oddany przyjaciel</h3>
+          <p>Mocno przywiązuje się do swojego człowieka i uwielbia z nim współpracować.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAKTY -->
+  <section id="fakty" class="jasna">
+    <div class="srodek">
+      <h2>Najważniejsze fakty</h2>
+      <p class="podtytul">Rasa w pigułce</p>
+      <table class="fakty">
+        <tr><td>📏 Wzrost</td><td>ok. 46–56 cm w kłębie</td></tr>
+        <tr><td>⚖️ Waga</td><td>ok. 14–20 kg</td></tr>
+        <tr><td>⏳ Długość życia</td><td>zwykle 12–15 lat</td></tr>
+        <tr><td>🎨 Umaszczenie</td><td>najczęściej czarno-białe, ale też brązowe, trójkolorowe, marmurkowe (merle)</td></tr>
+        <tr><td>✂️ Sierść</td><td>krótka lub półdługa, gęsta, z podszerstkiem</td></tr>
+        <tr><td>🏃 Ruch dziennie</td><td>minimum 1–2 godziny aktywności</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- CIEKAWOSTKI -->
+  <section id="ciekawostki">
+    <div class="srodek">
+      <h2>Ciekawostki</h2>
+      <p class="podtytul">Rzeczy, które Cię zaskoczą</p>
+      <div class="ciekawostka">
+        <strong>👀 „Spojrzenie pasterza”</strong>: border collie potrafi kontrolować owce samym wzrokiem.
+        Nisko się pochyla i wpatruje w stado, a owce posłusznie idą tam, gdzie chce.
+      </div>
+      <div class="ciekawostka">
+        <strong>📚 Pies, który znał ponad 1000 słów</strong>: suczka Chaser z USA nauczyła się nazw
+        ponad tysiąca zabawek i potrafiła przynieść każdą z nich na polecenie.
+      </div>
+      <div class="ciekawostka">
+        <strong>🏆 Mistrz sportu</strong>: border collie wygrywają zawody agility (tor przeszkód),
+        frisbee i posłuszeństwa częściej niż jakakolwiek inna rasa.
+      </div>
+      <div class="ciekawostka">
+        <strong>🐾 Nudzi się = psoci</strong>: znudzony border collie sam wymyśli sobie zajęcie,
+        np. przemeblowanie kanapy. Dlatego tak ważne są zabawy na myślenie.
+      </div>
+    </div>
+  </section>
+
+  <!-- DLA KOGO -->
+  <section id="dla-kogo" class="jasna">
+    <div class="srodek">
+      <h2>Czy to pies dla Ciebie?</h2>
+      <p class="podtytul">Zastanów się, zanim weźmiesz szczeniaka</p>
+      <div class="dwie-kolumny">
+        <div class="lista">
+          <h3>✅ Tak, jeśli…</h3>
+          <ul>
+            <li>✔️ lubisz długie spacery, bieganie lub rower</li>
+            <li>✔️ masz czas na codzienną naukę i zabawę</li>
+            <li>✔️ chcesz spróbować sportów z psem</li>
+            <li>✔️ szukasz mądrego i oddanego kompana</li>
+          </ul>
+        </div>
+        <div class="lista">
+          <h3>❌ Raczej nie, jeśli…</h3>
+          <ul>
+            <li>✖️ większość dnia nie ma Cię w domu</li>
+            <li>✖️ wolisz spokojne wieczory na kanapie</li>
+            <li>✖️ szukasz psa, który „sam się zajmie”</li>
+            <li>✖️ nie masz czasu na szkolenie</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOPKA -->
+  <footer>
+    <p>🐕 Strona o border collie · Moja pierwsza strona internetowa · 2026</p>
+  </footer>
+
+</body>
+</html>

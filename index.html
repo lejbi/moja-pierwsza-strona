@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Border collie – dla tych, którzy kochają te psy</title>
+  <meta name="description" content="Strona dla miłośników border collie: historia rasy, charakter, ciekawostki i to, co sprawia, że ta więź jest wyjątkowa.">
+
+  <!-- CZCIONKI z Google Fonts: Fraunces (tytuły) i Inter (zwykły tekst) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- włącza animacje przy przewijaniu (tylko gdy działa JavaScript) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    /* =========================================================
+       KOLORY I CZCIONKI – tu najłatwiej zmienić wygląd całej strony.
+       Wystarczy podmienić kod koloru (np. #3d5a40) na inny.
+       ========================================================= */
+    :root {
+      --tlo: #f7f3ec;          /* kremowe tło strony */
+      --tlo-jasne: #fffdf9;    /* jaśniejsze tło niektórych sekcji */
+      --tekst: #1d1f1c;        /* główny kolor tekstu (prawie czarny) */
+      --tekst-szary: #5d615a;  /* spokojniejszy szary tekst */
+      --zielony: #3d5a40;      /* zieleń pastwiska – kolor przewodni */
+      --zielony-jasny: #e6ebe1;
+      --akcent: #b8742f;       /* ciepły bursztyn – przyciski i wyróżnienia */
+      --ciemny: #191b18;       /* ciemne tło (cytat, stopka) */
+      --linia: #e3ddd2;        /* cienkie linie i ramki */
+
+      --czcionka-tytul: "Fraunces", Georgia, serif;
+      --czcionka-tekst: "Inter", "Segoe UI", Arial, sans-serif;
+
+      --wysokosc-menu: 64px;   /* wysokość górnego menu */
+      --zaokraglenie: 18px;    /* jak bardzo zaokrąglone są rogi zdjęć i kart */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--czcionka-tekst);
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--tekst);
+      background: var(--tlo);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    h1, h2, h3 {
+      font-family: var(--czcionka-tytul);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    a { color: inherit; }
+
+    /* Po kliknięciu w menu tytuł sekcji nie chowa się pod przyklejonym paskiem */
+    section, header { scroll-margin-top: calc(var(--wysokosc-menu) + 12px); }
+
+    /* Środkowa kolumna o rozsądnej szerokości */
+    .srodek { width: min(1120px, 100% - 48px); margin: 0 auto; }
+
+    /* Mały napis nad tytułem sekcji, np. „Historia” */
+    .nadtytul {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--akcent);
+      margin-bottom: 14px;
+    }
+
+    h2 { font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: 20px; }
+
+    .wstep { font-size: 1.12rem; color: var(--tekst-szary); max-width: 640px; }
+
+    section { padding: clamp(72px, 10vw, 120px) 0; }
+    .jasna { background: var(--tlo-jasne); }
+
+    /* ===== MENU NA GÓRZE (przyklejone) ===== */
+    .menu {
+      position: sticky; top: 0; z-index: 50;
+      height: var(--wysokosc-menu);
+      background: rgba(247, 243, 236, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--linia);
+    }
+    .menu .srodek {
+      height: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .logo {
+      font-family: var(--czcionka-tytul);
+      font-size: 1.25rem; font-weight: 600;
+      text-decoration: none; white-space: nowrap;
+    }
+    .logo span { color: var(--akcent); }
+    .menu nav { display: flex; gap: 28px; }
+    .menu nav a {
+      text-decoration: none; font-size: 0.95rem; font-weight: 500;
+      color: var(--tekst-szary); white-space: nowrap;
+      transition: color .2s;
+    }
+    .menu nav a:hover { color: var(--zielony); }
+
+    /* ===== BANER POWITALNY ZE ZDJĘCIEM ===== */
+    .baner {
+      position: relative;
+      /* wysokość baneru: cały ekran, ale nie mniej niż 560px i nie więcej niż 940px */
+      min-height: clamp(560px, calc(100vh - var(--wysokosc-menu)), 940px);
+      min-height: clamp(560px, calc(100svh - var(--wysokosc-menu)), 940px);
+      display: flex; align-items: flex-end;
+      color: #fff;
+      overflow: hidden;
+    }
+    .baner img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 65% 35%;
+    }
+    /* przyciemnienie zdjęcia, żeby biały tekst był czytelny */
+    .baner::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(15,17,14,.82) 0%, rgba(15,17,14,.45) 50%, rgba(15,17,14,0) 80%),
+        linear-gradient(0deg, rgba(15,17,14,.55) 0%, rgba(15,17,14,0) 45%);
+    }
+    .baner .srodek { position: relative; z-index: 1; padding: 0 0 clamp(56px, 10vh, 110px); }
+    .baner .nadtytul { color: #f0c58f; }
+    .baner h1 {
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      max-width: 12ch;
+      margin-bottom: 22px;
+    }
+    .baner h1 em { font-style: italic; font-weight: 400; color: #f0c58f; }
+    .baner p { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 520px; opacity: .92; }
+
+    .przyciski { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .przycisk {
+      display: inline-block;
+      padding: 15px 30px; border-radius: 999px;
+      background: var(--akcent); color: #fff;
+      text-decoration: none; font-weight: 600; font-size: 0.98rem;
+      transition: transform .2s, background .2s;
+    }
+    .przycisk:hover { transform: translateY(-2px); background: #a5652a; }
+    .przycisk.obrys { background: transparent; border: 1.5px solid rgba(255,255,255,.6); }
+    .przycisk.obrys:hover { background: rgba(255,255,255,.12); }
+
+    /* ===== DWIE KOLUMNY: TEKST + ZDJĘCIE ===== */
+    .dwie-kolumny {
+      display: grid; grid-template-columns: 1.05fr 1fr;
+      gap: clamp(40px, 6vw, 88px); align-items: center;
+    }
+    .dwie-kolumny.odwrotnie .zdjecie { order: -1; }
+    .tekst p + p { margin-top: 18px; }
+    .tekst .wstep { margin-bottom: 18px; }
+
+    .zdjecie { position: relative; }
+    .zdjecie img {
+      width: 100%; border-radius: var(--zaokraglenie);
+      box-shadow: 0 30px 60px -30px rgba(29,31,28,.45);
+    }
+    .zdjecie.wysokie img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .zdjecie.szerokie img { aspect-ratio: 4 / 3; object-fit: cover; }
+    .zdjecie figcaption {
+      margin-top: 12px; font-size: 0.85rem; color: var(--tekst-szary); font-style: italic;
+    }
+
+    /* ===== CHARAKTER – KARTY ===== */
+    .karty {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px; margin-top: 52px;
+    }
+    .karta {
+      background: var(--tlo-jasne);
+      border: 1px solid var(--linia);
+      border-radius: var(--zaokraglenie);
+      padding: 32px 26px;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .karta:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(29,31,28,.35); }
+    .karta .numer {
+      font-family: var(--czcionka-tytul); font-style: italic;
+      font-size: 1.1rem; color: var(--akcent);
+      display: block; margin-bottom: 18px;
+    }
+    .karta h3 { font-size: 1.35rem; margin-bottom: 10px; }
+    .karta p { color: var(--tekst-szary); font-size: 0.97rem; }
+
+    /* ===== CYTAT NA CIEMNYM TLE ===== */
+    .cytat {
+      background: var(--ciemny); color: #f3efe7;
+      text-align: center;
+    }
+    .cytat blockquote {
+      font-family: var(--czcionka-tytul); font-style: italic; font-weight: 400;
+      font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.35;
+      max-width: 860px; margin: 0 auto;
+    }
+    .cytat blockquote::before {
+      content: "“"; display: block;
+      font-size: 4.5rem; line-height: .6; color: var(--akcent); margin-bottom: 18px;
+    }
+    .cytat p { margin-top: 26px; color: #a9ab9f; font-size: 0.95rem; letter-spacing: .04em; }
+
+    /* ===== FAKTY – KAFELKI Z LICZBAMI ===== */
+    .fakty {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--linia); border-left: 1px solid var(--linia);
+      margin-top: 52px;
+    }
+    .fakt {
+      padding: 30px 28px;
+      border-right: 1px solid var(--linia); border-bottom: 1px solid var(--linia);
+    }
+    .fakt dt {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--tekst-szary); margin-bottom: 8px;
+    }
+    .fakt dd {
+      font-family: var(--czcionka-tytul); font-size: 1.6rem; line-height: 1.25;
+    }
+    .fakt dd small {
+      display: block; margin-top: 6px;
+      font-family: var(--czcionka-tekst); font-size: 0.92rem; color: var(--tekst-szary);
+    }
+
+    /* ===== CIEKAWOSTKI ===== */
+    .ciekawostki {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 28px; margin-top: 52px;
+    }
+    .ciekawostka {
+      background: var(--tlo-jasne);
+      border-radius: var(--zaokraglenie);
+      overflow: hidden;
+      border: 1px solid var(--linia);
+    }
+    .ciekawostka img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .ciekawostka .opis { padding: 28px 30px 32px; }
+    .ciekawostka h3 { font-size: 1.4rem; margin-bottom: 10px; }
+    .ciekawostka p { color: var(--tekst-szary); }
+    /* ciekawostki bez zdjęcia mają zielone tło */
+    .ciekawostka.bez-zdjecia { background: var(--zielony-jasny); border-color: transparent; }
+    .ciekawostka.bez-zdjecia .opis { padding: 36px 32px; }
+    .ciekawostka .duza-liczba {
+      font-family: var(--czcionka-tytul); font-size: 3.4rem; line-height: 1;
+      color: var(--zielony); margin-bottom: 14px;
+    }
+
+    /* ===== CZY TO PIES DLA CIEBIE ===== */
+    .listy {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px;
+    }
+    .lista {
+      border-radius: var(--zaokraglenie); padding: 36px 34px;
+      background: var(--tlo); border: 1px solid var(--linia);
+    }
+    .lista.tak { background: var(--zielony); color: #f3f1ea; border-color: transparent; }
+    .lista h3 { font-size: 1.5rem; margin-bottom: 18px; }
+    .lista ul { list-style: none; }
+    .lista li { padding: 12px 0 12px 30px; position: relative; border-top: 1px solid rgba(0,0,0,.08); }
+    .lista.tak li { border-top-color: rgba(255,255,255,.16); }
+    .lista li::before { position: absolute; left: 0; top: 12px; font-weight: 600; }
+    .lista.tak li::before { content: "✓"; color: #f0c58f; }
+    .lista.nie li::before { content: "–"; color: var(--akcent); }
+
+    /* ===== WEZWANIE NA KOŃCU ===== */
+    .wezwanie {
+      position: relative; color: #fff; text-align: center; overflow: hidden;
+      padding: clamp(100px, 14vw, 170px) 0;
+    }
+    .wezwanie img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 40%;
+    }
+    .wezwanie::after {
+      content: ""; position: absolute; inset: 0; background: rgba(20,24,19,.62);
+    }
+    .wezwanie .srodek { position: relative; z-index: 1; }
+    .wezwanie h2 { max-width: 760px; margin: 0 auto 20px; }
+    .wezwanie p { max-width: 600px; margin: 0 auto; font-size: 1.12rem; opacity: .92; }
+    .wezwanie .przyciski { justify-content: center; }
+
+    /* ===== STOPKA ===== */
+    footer {
+      background: var(--ciemny); color: #a9ab9f;
+      padding: 72px 0 40px; font-size: 0.93rem;
+    }
+    .stopka-gora {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px;
+      padding-bottom: 40px; border-bottom: 1px solid #2f322d;
+    }
+    footer .logo { color: #f3efe7; font-size: 1.5rem; display: inline-block; margin-bottom: 12px; }
+    footer h3 {
+      font-family: var(--czcionka-tekst); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase; color: #f3efe7; margin-bottom: 14px;
+    }
+    footer dl div { margin-bottom: 6px; }
+    footer dt { display: inline; color: #f3efe7; }
+    footer dd { display: inline; }
+    .zrodla { padding-top: 32px; font-size: 0.82rem; line-height: 1.6; }
+    .zrodla ul { list-style: none; margin-top: 10px; columns: 2; column-gap: 40px; }
+    .zrodla li { margin-bottom: 6px; break-inside: avoid; }
+    .zrodla a { color: #cfc9bd; }
+    .prawa { margin-top: 28px; font-size: 0.82rem; }
+
+    /* ===== DELIKATNE POJAWIANIE SIĘ PRZY PRZEWIJANIU ===== */
+    /* (działa tylko, gdy włączony jest JavaScript – bez niego wszystko jest po prostu widoczne) */
+    .js .pokaz {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+    .js .pokaz.widoczne { opacity: 1; transform: none; }
+    .js .pokaz.opozniony { transition-delay: .15s; }
+
+    /* Osoby, które w systemie wyłączyły animacje, nie zobaczą ruchu */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .pokaz { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ===== TABLET ===== */
+    @media (max-width: 960px) {
+      .karty { grid-template-columns: 1fr 1fr; }
+      .fakty { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ===== TELEFON ===== */
+    @media (max-width: 760px) {
+      :root { --wysokosc-menu: 56px; }
+      body { font-size: 16px; }
+
+      /* Menu w telefonie: jeden niski pasek, linki przewija się palcem w bok */
+      .menu .srodek { width: 100%; padding-left: 18px; gap: 18px; }
+      .logo { font-size: 1.1rem; }
+      .menu nav {
+        overflow-x: auto; gap: 20px; padding-right: 18px;
+        scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+                mask-image: linear-gradient(90deg, #000 85%, transparent);
+      }
+      .menu nav::-webkit-scrollbar { display: none; }
+      .menu nav a { font-size: 0.9rem; }
+
+      .baner { min-height: clamp(520px, 86svh, 760px); }
+      .baner img { object-position: 72% 30%; }
+      .baner::after {
+        background: linear-gradient(0deg, rgba(15,17,14,.9) 0%, rgba(15,17,14,.55) 45%, rgba(15,17,14,.1) 75%);
+      }
+
+      .dwie-kolumny, .listy, .ciekawostki, .stopka-gora { grid-template-columns: 1fr; }
+      .dwie-kolumny.odwrotnie .zdjecie { order: 0; }
+      .karty { grid-template-columns: 1fr; }
+      .fakt { padding: 22px 18px; }
+      .fakt dd { font-size: 1.3rem; }
+      .zrodla ul { columns: 1; }
+      .lista { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== MENU ===================== -->
+  <div class="menu">
+    <div class="srodek">
+      <a class="logo" href="#poczatek">Border <span>collie</span></a>
+      <nav aria-label="Menu strony">
+        <a href="#o-rasie">O rasie</a>
+        <a href="#wiez">Więź</a>
+        <a href="#charakter">Charakter</a>
+        <a href="#fakty">Fakty</a>
+        <a href="#ciekawostki">Ciekawostki</a>
+        <a href="#dla-kogo">Dla kogo?</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ===================== BANER POWITALNY ===================== -->
+  <header class="baner" id="poczatek">
+    <img src="images/portret.jpg" alt="Trójkolorowy border collie z profilu, na tle zaśnieżonej łąki">
+    <div class="srodek">
+      <span class="nadtytul pokaz">Dla tych, którzy kochają border collie</span>
+      <h1 class="pokaz">Umysł geniusza, <em>serce pasterza</em></h1>
+      <p class="pokaz opozniony">Pies, który patrzy Ci w oczy tak, jakby rozumiał każde słowo. Bo często naprawdę rozumie.</p>
+      <div class="przyciski pokaz opozniony">
+        <a class="przycisk" href="#o-rasie">Poznaj rasę</a>
+        <a class="przycisk obrys" href="#wiez">O wyjątkowej więzi</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== O RASIE ===================== -->
+  <section id="o-rasie" class="jasna">
+    <div class="srodek dwie-kolumny">
+      <div class="tekst pokaz">
+        <span class="nadtytul">Historia</span>
+        <h2>Urodzony na wzgórzach pogranicza</h2>
+        <p class="wstep">Border collie pochodzi z pogranicza Anglii i Szkocji – stąd jego nazwa (po angielsku <em>border</em> to „granica”).</p>
+        <p>Przez setki lat pasterze dobierali te psy nie dla urody, ale dla pracy. Liczyły się szybkość, bystrość i gotowość do współpracy, bo pies miał godzinami zaganiać owce na rozległych, wietrznych wzgórzach.</p>
+        <p>Dziś border collie wciąż pracują na farmach, ale są też gwiazdami psich sportów i najwierniejszymi towarzyszami aktywnych rodzin.</p>
+      </div>
+      <figure class="zdjecie wysokie pokaz opozniony">
+        <img src="images/pastwisko.jpg" alt="Border collie stoi na drewnianym podeście i patrzy na zielone pastwiska" loading="lazy">
+        <figcaption>Wzrok zawsze utkwiony w horyzoncie – i w stadzie.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== WIĘŹ CZŁOWIEKA Z PSEM ===================== -->
+  <section id="wiez">
+    <div class="srodek dwie-kolumny odwrotnie">
+      <div class="tekst pokaz opozniony">
+        <span class="nadtytul">Więź</span>
+        <h2>Nie ma pana. Jest partner.</h2>
+        <p class="wstep">Kto raz zaprzyjaźnił się z border collie, ten wie, że to coś więcej niż posiadanie psa.</p>
+        <p>Ten pies nie czeka biernie na polecenia. Obserwuje Cię, uczy się Twoich nawyków i często wie, co zrobisz, zanim sam to postanowisz. Czeka przy drzwiach, gdy tylko pomyślisz o spacerze.</p>
+        <p>W zamian prosi o niewiele, a zarazem o bardzo dużo: o Twój czas, uwagę i wspólne zadania. Gdy je dostanie, odda Ci całe swoje serce – na każdy dzień, przez wiele lat.</p>
+      </div>
+      <figure class="zdjecie szerokie pokaz">
+        <img src="images/szczeniak.jpg" alt="Czarno-biały szczeniak border collie leży w trawie i patrzy w obiektyw" loading="lazy">
+        <figcaption>Od pierwszego spojrzenia wiadomo, kto tu kogo wybrał.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== CHARAKTER ===================== -->
+  <section id="charakter" class="jasna">
+    <div class="srodek">
+      <div class="pokaz">
+        <span class="nadtytul">Charakter</span>
+        <h2>Cztery rzeczy, które warto wiedzieć</h2>
+        <p class="wstep">Za tą wyjątkową osobowością stoją setki lat wspólnej pracy z człowiekiem.</p>
+      </div>
+      <div class="karty">
+        <div class="karta pokaz">
+          <span class="numer">01</span>
+          <h3>Bardzo mądry</h3>
+          <p>Uchodzi za jedną z najinteligentniejszych ras psów. Nowe komendy łapie w lot – czasem szybciej, niż zdążysz je wymyślić.</p>
+        </div>
+        <div class="karta pokaz opozniony">
+          <span class="numer">02</span>
+          <h3>Pełen energii</h3>
+          <p>Potrzebuje dużo ruchu każdego dnia. Krótki spacer wokół bloku to dla niego dopiero rozgrzewka.</p>
+        </div>
+        <div class="karta pokaz">
+          <span class="numer">03</span>
+          <h3>Urodzony pasterz</h3>
+          <p>Ma silny instynkt zaganiania: gdy brakuje owiec, potrafi próbować zaganiać dzieci, rowerzystów, a nawet koty.</p>
+        </div>
+        <div class="karta pokaz opozniony">
+          <span class="numer">04</span>
+          <h3>Oddany przyjaciel</h3>
+          <p>Mocno przywiązuje się do swojego człowieka i najszczęśliwszy jest wtedy, gdy może robić coś razem z nim.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CYTAT ===================== -->
+  <!-- Ten cytat możesz zamienić na własne słowa o swoim psie -->
+  <section class="cytat">
+    <div class="srodek pokaz">
+      <blockquote>Border collie nie pyta, dokąd idziemy. Pyta tylko, kiedy wreszcie ruszamy – i czy może iść pierwszy.</blockquote>
+      <p>O psie, który zawsze jest gotowy</p>
+    </div>
+  </section>
+
+  <!-- ===================== FAKTY ===================== -->
+  <section id="fakty">
+    <div class="srodek">
+      <div class="pokaz">
+        <span class="nadtytul">Rasa w pigułce</span>
+        <h2>Najważniejsze fakty</h2>
+      </div>
+      <dl class="fakty pokaz">
+        <div class="fakt"><dt>Wzrost</dt><dd>46–56 cm<small>mierzony w kłębie</small></dd></div>
+        <div class="fakt"><dt>Waga</dt><dd>14–20 kg<small>smukła, sprężysta sylwetka</small></dd></div>
+        <div class="fakt"><dt>Długość życia</dt><dd>12–15 lat<small>wiele wspólnych przygód</small></dd></div>
+        <div class="fakt"><dt>Umaszczenie</dt><dd>Najczęściej czarno-białe<small>także brązowe, trójkolorowe i marmurkowe (merle)</small></dd></div>
+        <div class="fakt"><dt>Sierść</dt><dd>Krótka lub półdługa<small>gęsta, z podszerstkiem</small></dd></div>
+        <div class="fakt"><dt>Ruch dziennie</dt><dd>Minimum 1–2 godziny<small>plus zabawy na myślenie</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===================== CIEKAWOSTKI ===================== -->
+  <section id="ciekawostki" class="jasna">
+    <div class="srodek">
+      <div class="pokaz">
+        <span class="nadtytul">Ciekawostki</span>
+        <h2>Rzeczy, które Cię zaskoczą</h2>
+      </div>
+      <div class="ciekawostki">
+        <article class="ciekawostka pokaz">
+          <img src="images/spojrzenie-pasterza.jpg" alt="Border collie nisko pochylony wpatruje się w grupę owiec" loading="lazy">
+          <div class="opis">
+            <h3>„Spojrzenie pasterza”</h3>
+            <p>Border collie potrafi kierować owcami samym wzrokiem. Nisko się pochyla, wpatruje w stado, a owce posłusznie idą tam, gdzie chce.</p>
+          </div>
+        </article>
+        <article class="ciekawostka pokaz opozniony">
+          <img src="images/agility.jpg" alt="Border collie zbiega z przeszkody na torze agility, obok biegnie przewodniczka" loading="lazy">
+          <div class="opis">
+            <h3>Mistrz psich sportów</h3>
+            <p>Border collie bardzo często wygrywają zawody agility (tor przeszkód), frisbee i posłuszeństwa. Najpiękniejsze jest jednak to, jak razem z człowiekiem tworzą zgrany zespół.</p>
+          </div>
+        </article>
+        <article class="ciekawostka bez-zdjecia pokaz">
+          <div class="opis">
+            <div class="duza-liczba">1000+</div>
+            <h3>Pies, który znał ponad tysiąc słów</h3>
+            <p>Suczka Chaser z USA nauczyła się nazw ponad tysiąca zabawek i potrafiła przynieść każdą z nich na polecenie.</p>
+          </div>
+        </article>
+        <article class="ciekawostka bez-zdjecia pokaz opozniony">
+          <div class="opis">
+            <div class="duza-liczba">?!</div>
+            <h3>Nudzi się, więc psoci</h3>
+            <p>Znudzony border collie sam wymyśli sobie zajęcie – na przykład przemeblowanie kanapy. Dlatego tak ważne są zabawy na myślenie.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CZY TO PIES DLA CIEBIE ===================== -->
+  <section id="dla-kogo">
+    <div class="srodek">
+      <div class="pokaz">
+        <span class="nadtytul">Szczera rozmowa</span>
+        <h2>Czy to pies dla Ciebie?</h2>
+        <p class="wstep">Miłość do border collie to także odpowiedzialność. Zastanów się spokojnie, zanim weźmiesz szczeniaka.</p>
+      </div>
+      <div class="listy">
+        <div class="lista tak pokaz">
+          <h3>Tak, jeśli…</h3>
+          <ul>
+            <li>lubisz długie spacery, bieganie lub rower</li>
+            <li>masz czas na codzienną naukę i zabawę</li>
+            <li>chcesz spróbować sportów z psem</li>
+            <li>szukasz mądrego i oddanego kompana</li>
+          </ul>
+        </div>
+        <div class="lista nie pokaz opozniony">
+          <h3>Raczej nie, jeśli…</h3>
+          <ul>
+            <li>większość dnia nie ma Cię w domu</li>
+            <li>wolisz spokojne wieczory na kanapie</li>
+            <li>szukasz psa, który „sam się sobą zajmie”</li>
+            <li>nie masz czasu na szkolenie</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WEZWANIE NA KOŃCU ===================== -->
+  <section class="wezwanie">
+    <img src="images/bieg.jpg" alt="Mokry border collie biegnie przez trawę" loading="lazy">
+    <div class="srodek pokaz">
+      <span class="nadtytul" style="color:#f0c58f">Dla wszystkich, którzy kochają border collie</span>
+      <h2>Daj mu dziś coś więcej niż spacer</h2>
+      <p>Nową sztuczkę, wspólną zabawę, chwilę pełnej uwagi. A jeśli dopiero marzysz o takim psie – pomyśl też o adopcji. Wiele border collie czeka w fundacjach i schroniskach na swojego człowieka.</p>
+      <div class="przyciski">
+        <a class="przycisk" href="#dla-kogo">Sprawdź, czy to pies dla Ciebie</a>
+        <a class="przycisk obrys" href="#poczatek">Wróć na górę</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STOPKA ===================== -->
+  <footer>
+    <div class="srodek">
+      <div class="stopka-gora">
+        <div>
+          <a class="logo" href="#poczatek">Border collie</a>
+          <p>Strona stworzona z miłości do border collie – dla wszystkich, którzy kochają te psy.</p>
+        </div>
+        <div>
+          <h3>Autor i kontakt</h3>
+          <!-- TU WPISZ SWOJE DANE: zamień tekst w nawiasach kwadratowych na prawdziwe informacje -->
+          <dl>
+            <div><dt>Autor:</dt> <dd>[tu wpisz swoje imię]</dd></div>
+            <div><dt>E-mail:</dt> <dd>[tu wpisz swój adres e-mail]</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Podpisy zdjęć – licencje wymagają podania autora i licencji, nie usuwaj ich -->
+      <div class="zrodla">
+        <h3>Zdjęcia</h3>
+        Wszystkie zdjęcia pochodzą z Wikimedia Commons. Kliknij nazwę, aby zobaczyć oryginał.
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Border_Collie_Macho_Blue_Tricolour_(Brix,_Los_Baganes_Border_Collie).jpg">Portret w banerze</a> – Rocbag, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Cao_de_Pastoreio_Observando_Ovelhas.jpg">Pies nad pastwiskiem</a> – Glowbys, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pl">CC0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Border_Collie_blanca_y_negra_Cachorra_(Bimba_de_los_Baganicos).jpg">Szczeniak w trawie</a> – Rocbag, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:BC_eye.jpg">„Spojrzenie pasterza”</a> – C. MacMillan, <a href="https://creativecommons.org/licenses/by/2.5/deed.pl">CC BY 2.5</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:A-frame_agility_Border_Collie.jpg">Agility</a> – Ron Armstrong (Flickr: SheltieBoy), <a href="https://creativecommons.org/licenses/by/2.0/deed.pl">CC BY 2.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Wet_border_collie_running_through_the_grass.jpg">Pies w biegu</a> – Hans-Jörg Hellwig, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pl">CC BY-SA 3.0</a></li>
+        </ul>
+        Zdjęcia zostały na stronie przycięte do ramek; poza tym są niezmienione.
+      </div>
+
+      <p class="prawa">© 2026 · Moja pierwsza strona internetowa</p>
+    </div>
+  </footer>
+
+  <!-- Mały skrypt: sprawia, że elementy łagodnie pojawiają się podczas przewijania -->
+  <script>
+    var elementy = document.querySelectorAll('.pokaz');
+    if ('IntersectionObserver' in window) {
+      var obserwator = new IntersectionObserver(function (wpisy) {
+        wpisy.forEach(function (wpis) {
+          if (wpis.isIntersecting) {
+            wpis.target.classList.add('widoczne');
+            obserwator.unobserve(wpis.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      elementy.forEach(function (el) { obserwator.observe(el); });
+    } else {
+      elementy.forEach(function (el) { el.classList.add('widoczne'); });
+    }
+  </script>
+
+</body>
+</html>
